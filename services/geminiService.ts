@@ -1,4 +1,3 @@
-
 import { GoogleGenAI, Type } from "@google/genai";
 import type { FlashcardData } from "../types";
 
@@ -46,12 +45,12 @@ export const generateFlashcards = async (topic: string): Promise<FlashcardData[]
     const flashcards: FlashcardData[] = JSON.parse(jsonText);
 
     if (!Array.isArray(flashcards) || flashcards.length === 0) {
-      throw new Error("Received an invalid response format from the API.");
+      throw new Error("API로부터 유효하지 않은 응답 형식을 받았습니다.");
     }
 
     return flashcards;
   } catch (error) {
     console.error("Error generating flashcards:", error);
-    throw new Error("Failed to generate flashcards. The API may be busy, please try again.");
+    throw new Error("플래시카드 생성에 실패했습니다. API가 사용 중일 수 있으니 다시 시도해 주세요.");
   }
 };

@@ -1,4 +1,3 @@
-
 import React, { useState, useCallback } from 'react';
 import type { FlashcardData } from './types';
 import { generateFlashcards } from './services/geminiService';
@@ -14,7 +13,7 @@ const App: React.FC = () => {
 
   const handleGenerateClick = useCallback(async () => {
     if (!topic.trim()) {
-      setError('Please enter a topic.');
+      setError('주제를 입력해주세요.');
       return;
     }
 
@@ -26,7 +25,7 @@ const App: React.FC = () => {
       const generatedCards = await generateFlashcards(topic);
       setFlashcards(generatedCards);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'An unknown error occurred.');
+      setError(err instanceof Error ? err.message : '알 수 없는 오류가 발생했습니다.');
       console.error(err);
     } finally {
       setIsLoading(false);
@@ -47,20 +46,20 @@ const App: React.FC = () => {
           Gemini Flash Maker
         </h1>
         <p className="text-slate-400 mt-2 text-lg">
-          Enter a topic and instantly get a set of study flashcards.
+          학습 주제를 입력하고 즉시 스터디 플래시카드 세트를 받아보세요.
         </p>
       </header>
 
       <main className="w-full max-w-2xl flex flex-col items-center">
         <div className="w-full p-6 bg-slate-800 rounded-lg shadow-2xl">
           <label htmlFor="topic-input" className="block text-lg font-medium text-slate-300 mb-2">
-            What do you want to study?
+            무엇을 공부하고 싶으신가요?
           </label>
           <textarea
             id="topic-input"
             value={topic}
             onChange={handleTopicChange}
-            placeholder="e.g., 'The basics of Photosynthesis', 'World War II Key Events', 'React Hooks'"
+            placeholder="예: '광합성의 기초', '제2차 세계대전 주요 사건', '리액트 훅스'"
             className="w-full h-32 p-3 bg-slate-700 text-gray-100 border-2 border-slate-600 rounded-md focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition-all duration-300 resize-none"
           />
           <button
@@ -71,10 +70,10 @@ const App: React.FC = () => {
             {isLoading ? (
               <>
                 <LoadingSpinner />
-                <span className="ml-2">Generating...</span>
+                <span className="ml-2">생성 중...</span>
               </>
             ) : (
-              'Generate Flashcards'
+              '플래시카드 생성'
             )}
           </button>
         </div>
@@ -83,7 +82,7 @@ const App: React.FC = () => {
 
         {flashcards.length > 0 && (
           <div className="w-full mt-12">
-            <h2 className="text-2xl font-bold text-center mb-6 text-slate-200">Your Flashcards</h2>
+            <h2 className="text-2xl font-bold text-center mb-6 text-slate-200">나의 플래시카드</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
               {flashcards.map((card, index) => (
                 <Flashcard key={index} question={card.question} answer={card.answer} />
