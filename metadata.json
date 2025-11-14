@@ -1,0 +1,5 @@
+{
+  "name": "Gemini Flash Maker",
+  "description": "An application that uses the Gemini API to generate a set of 10 question-and-answer flashcards based on a user-provided study topic.",
+  "requestFramePermissions": []
+}
